@@ -1,0 +1,22 @@
+table Table
+	lineageTag: 62c3e365-1024-4e91-ad0a-a1eb15f1f1da
+
+	column Column1
+		dataType: string
+		lineageTag: 7fa7d6a2-e8c8-4659-8b43-9f190c2d8c5c
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Table = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WKlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
